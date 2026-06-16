@@ -1,0 +1,32 @@
+# =============================================
+# .htaccess – E-Arsip Mahasiswa (Laragon Friendly)
+# =============================================
+
+# Enable mod_rewrite
+RewriteEngine On
+
+# Redirect root to admin login
+RewriteRule ^$ /admin/login.php [L,R=302]
+
+# Disable directory listing
+Options -Indexes
+
+# Block access to config, includes, database directories
+<FilesMatch "^(config|includes|database)">
+    Require all denied
+</FilesMatch>
+
+# Block access to documentation files
+<FilesMatch "\.(md|sql|log|ini)$">
+    Require all denied
+</FilesMatch>
+
+# Set default charset
+AddDefaultCharset UTF-8
+
+# PHP settings (optional, for Laragon)
+<IfModule mod_php.c>
+    php_value upload_max_filesize 12M
+    php_value post_max_size 12M
+    php_value max_execution_time 60
+</IfModule>
